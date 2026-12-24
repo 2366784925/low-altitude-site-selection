@@ -1,0 +1,11 @@
+rule_id,extracted_field,extracted_value,human_correct,review_note
+R001,threshold,200m,true,学校距离阈值正确
+R002,threshold,200m,true,医院距离阈值正确
+R003,target_field,in_protected_area,true,生态敏感区字段正确
+R004,allowed_types,工业用地;交通设施用地;商业服务业用地;物流仓储用地,true,兼容用地类型完整
+R005,threshold,100m,true,住宅防护距离正确
+R006,threshold,3000m,true,服务半径单位已换算为米
+R007,threshold,500m,true,道路接入距离正确
+R008,threshold,80, false,抽取误判为80，人工修正为60
+R009,threshold,50,true,竞争环境参考线正确
+R001,clause_basis,P001-3.2,true,条款溯源正确

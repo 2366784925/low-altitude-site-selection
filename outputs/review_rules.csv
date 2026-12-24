@@ -1,0 +1,56 @@
+﻿候选编号,政策,条款,模型类型,模型字段,模型判断,模型阈值,证据类型,复核结论,对应基准,需补/修正项,备注,补齐状态,补齐字段
+01,P01,第十九条,管制空域划设,,assessment,,explicit_principle,待补字段,PR001,补字段 controlled_airspace_overlap；operator=eq、threshold=false；定级 hard_candidate,管制空域范围需接真实空域图层，不能凭直线距离推断,reviewed_pass,controlled_airspace_overlap
+02,P02,第92.7条,运行分级分类管理,,assessment,,explicit_principle,驳回,,运行分级分类管理，属运行审批分类，非点位选址约束,,驳回,
+03,P03,重点任务（三）,应用示范区域及场景,,required,,explicit_principle,驳回,,应用示范场景导向，不提供选址阈值,,驳回,
+04,P04,第十四条,选址规划综合评估,,assessment,,explicit_principle,待补字段,PR002,转为敏感设施综合评估触发项，非 200 米禁入,规划建设应结合土地、环境、气象、人口密度等条件,reviewed_pass,school_hospital_residential_nearby
+05,P04,第十四条,鼓励布设区域,,assessment,,explicit_principle,待补字段,PR002,学校/医院/枢纽为鼓励复合建设场景，需安全环境评估,不得写成政策强制禁入,reviewed_pass,school_hospital_residential_nearby
+06,P04,第十七条,低空数字空域图数据内容要求,,required,,explicit_principle,驳回,,数字空域图数据内容要求，属数据字段建设依据，非点位约束,,驳回,
+07,P05,第七条,选址安全与控制因素综合评估,,assessment,,explicit_principle,待补字段,,作为约束与软因子分类的总原则，不直接生成阈值,安全第一、需求导向,reviewed_pass,planning_principle
+08,P05,第十九条,末端配送网络服务半径,,eq,3000,explicit_threshold,采纳,PR006,补字段 consumer_delivery_service_radius_m；operator=lte 3000,仅限消费类即时配送场景，场景 logistics,adopted,consumer_delivery_service_radius_m
+09,P05,第二十七条,医疗即时配送覆盖距离,distance_to_hospital,gte,3000,explicit_threshold,待补字段,PR007,字段理解偏差：基准为 medical_delivery_service_radius_m（覆盖优先级，非到医院距离）,场景 medical，本次物流配送不纳入,reviewed_pass,medical_delivery_service_radius_m
+10,P05,第二十七条,政务飞行服务半径,service_radius,eq,2000,explicit_threshold,待补字段,PR008,operator 应为 lte 2000；场景 government,条款归属基准为第三十六条，待核,reviewed_pass,government_flight_service_radius_m
+11,P05,第二十七条,人口高层密集区加密布设,,required,,explicit_principle,驳回,,人口密集区加密布设为布局引导，非约束,,驳回,
+12,P05,第二十六条,用地与生态保护避让,,required,,explicit_principle,待补字段,PR003,补字段 in_ecological_redline_or_prime_farmland,避让生态保护红线、永久基本农田,reviewed_pass,in_ecological_redline_or_prime_farmland
+13,P05,第二十六条,敏感保护区选址论证,,assessment,,explicit_principle,待补字段,PR003,水源/动植物保护区选址需专题论证，作复核项,,reviewed_pass,ecological_protection_assessment
+14,P05,第二十六条,高压走廊避让,,required,,explicit_principle,待补字段,PR004,补字段 near_high_voltage_corridor,载客载货场景避让高压走廊,reviewed_pass,near_high_voltage_corridor
+15,P05,第二十六条,飞行限制区避让,,required,,explicit_principle,待补字段,PR005,补字段 flight_restriction_or_airport_clearance_conflict,避让飞行限制区,reviewed_pass,flight_restriction_or_airport_clearance_conflict
+16,P05,第二十六条,净空与飞行安全论证,,assessment,,explicit_principle,待补字段,PR005,净空与飞行可行性安全论证,,reviewed_pass,flight_restriction_or_airport_clearance_conflict
+17,P05,第二十六条,进近起降障碍物避让,,required,,explicit_principle,待补字段,PR005,高层建筑、山体进近起降障碍物避让,,reviewed_pass,approach_obstacle_conflict
+18,P05,第四十条,安全间距,,required,,explicit_principle,待补字段,PR009,安全间距评估项；公开规划未给统一数值,,reviewed_adjust,safety_distance_and_noise_compliance
+19,P05,第四十条,噪声限值,,required,,explicit_principle,待补字段,PR010,噪声限值评估；不能用距离替代噪声模拟/实测,,reviewed_adjust,noise_impact_assessment_required
+20,P05,第四十三条,环境影响评价,,required,,explicit_principle,待补字段,PR010,环境影响评价程序项,,reviewed_pass,environmental_impact_assessment
+21,P05,第四十三条,噪声环境影响,,assessment,,explicit_principle,待补字段,PR010,噪声专项研究与降噪方案,,reviewed_pass,noise_reduction_research
+22,P05,第四十八条,选址范围,,required,,explicit_principle,待补字段,,补城镇开发边界字段；新增用地须在开发边界内并避让红线农田,,reviewed_pass,in_urban_development_boundary
+23,P05,第四十八条,保护区域避让,,required,,explicit_principle,待补字段,PR003,保护区域避让,,reviewed_adjust,in_ecological_redline_or_prime_farmland
+24,P05,第四十八条,噪声专项防控,,assessment,150,explicit_threshold,驳回,,阈值误用：150 为 150 米以下飞行高度层，非噪声距离阈值,不能作为噪声距离规则采用,驳回,
+25,P06,第2项,周边功能区域,surrounding_functional_areas,required,,explicit_principle,驳回,,鼓励复合建设场景罗列，非约束,,驳回,
+26,P06,第18项,公共建筑配建起降设施,,required,,explicit_principle,待补字段,PR011,未提炼用地兼容白名单；补 land_type 兼容类别,以最新深标与主管部门解释为准,reviewed_pass,land_type
+27,P06,第20项,场址报批、基本建设报批、竣工验收、设施备案管理流程与要求,,required,,explicit_principle,驳回,,场址报批、竣工验收、备案流程，非点位选址约束,,驳回,
+28,P08,第八条,机场障碍物限制面及机场净空保护区范围划设,,assessment,,explicit_principle,待补字段,PR005,机场净空保护区/障碍物限制面，接真实净空图层,,reviewed_pass,airport_clearance_conflict
+29,P09,三（三）,起降设施布局规划与建设引导,,required,,explicit_principle,驳回,,布局规划引导，不提供统一城市选址距离,,驳回,
+30,P10,一,敏感区域规避,,required,,explicit_principle,待补字段,PR012,补字段 population_dense_or_core_facility_conflict,具体距离需结合机型、风险与主管部门要求,reviewed_pass,population_dense_or_core_facility_conflict
+31,P10,七,规划衔接与空间预留,,assessment,,explicit_principle,驳回,,规划衔接与空间预留引导，非约束,,驳回,
+32,P10,七,配套用地及用电保障,,assessment,,explicit_principle,驳回,,配套用地用电保障为复合建设引导，可作软因子参考，非硬约束,,驳回,
+33,P10,十一,起降点网络布局,,required,,explicit_principle,驳回,,应急救援/起降点网络布局引导，非约束,,驳回,
+34,P11,4.0.3,规划符合性,,required,,explicit_principle,驳回,,规划符合性原则，非点位约束,,驳回,
+35,P11,4.0.3,噪声敏感区影响,,assessment,,explicit_principle,待补字段,PR013,噪声敏感区影响评估；非统一 200 米禁入,,reviewed_pass,school_dist_m;hospital_dist_m;residential_dist_m
+36,P11,4.0.4,安全距离,,required,,explicit_principle,待补字段,PR014,高危设施安全距离评估；征求意见稿无统一数值,,reviewed_pass,military_nuclear_oil_gas_power_distance_m
+37,P11,4.0.5,场址净空条件,,required,,explicit_principle,待补字段,PR005,场址净空条件,,reviewed_pass,airport_clearance_conflict
+38,P11,4.0.5,场地开阔度与障碍物,,assessment,,explicit_principle,待补字段,PR005,场地开阔度与障碍物评估,,reviewed_adjust,approach_obstacle_conflict
+39,P11,4.0.6,配套设施条件,,assessment,,explicit_principle,待补字段,PR015,道路供电通信配套，转软因子；距离阈值项目设定,,reviewed_pass,road_dist_m;power_communication_available
+40,P11,5.3.2,安全区四周外延距离,,gte,1.5,explicit_threshold,驳回,,1.5m 为场地内部安全区 FATO 外延设计尺寸，非城市选址距离,,驳回,
+41,P11,8.2.2,安全围栏设置,,required,,explicit_principle,驳回,,安全围栏为场地建设设施要求，非选址约束,,驳回,
+42,P12,5.1.3.1,生态环境敏感区避让,,assessment,,explicit_principle,待补字段,PR016,生态/水源/矿藏/鸟类栖息地避让,,reviewed_pass,ecological_water_mineral_bird_habitat_conflict
+43,P12,5.1.3.1,涉及敏感区的主管部门书面意见,,required,,explicit_principle,待补字段,PR016,涉敏感区需主管部门书面意见，作复核程序项,,reviewed_pass,ecological_protection_consent
+44,P12,5.1.3.2,噪声敏感区噪声影响评估及噪声限值合规,,assessment,,explicit_principle,待补字段,PR017,噪声敏感区评估，限值符合 GB 55016,,reviewed_pass,school_residential_sanatorium_noise_assessment
+45,P12,5.1.5,sensitive_area_safety_distance,,required,,explicit_principle,待补字段,PR018,敏感/高危设施安全距离评估,,reviewed_pass,hazardous_or_important_facility_distance_m
+46,P12,5.1.5,safety_distance_non_urban_dense_area,,gte,500,explicit_threshold,采纳,PR018,非城市密集区 gte 500m,仅限列举高危/重要设施；团体标准非强制,adopted,hazardous_or_important_facility_distance_m
+47,P12,5.1.5,safety_distance_urban_dense_area,,gte,300,explicit_threshold,采纳,PR018,城市密集区 gte 300m,仅限列举高危/重要设施；团体标准非强制,adopted,hazardous_or_important_facility_distance_m
+48,P12,5.1.5,compliance_assessment_and_consultation,,assessment,,explicit_principle,待补字段,PR018,合规评估与征询部门意见，作复核程序项,,reviewed_pass,safety_distance_consultation
+49,P12,5.1.6,基础设施配套,,required,,explicit_principle,待补字段,PR019,道路/市政/消防医疗配套，转软因子,,reviewed_pass,road_water_power_communication_fire_medical_available
+50,P12,5.1.6,基础设施配套,,assessment,,explicit_principle,驳回,,与第 49 条重复抽取，合并,,驳回,
+51,P13,4.2.1,面积要求,ground_vertical_takeoff_landing_point_area,gte,900,explicit_threshold,待补字段,,广州外地指引：地面起降点≥900㎡；场地规模参考,非深圳强制依据，不进强制规则表,reviewed_pass,ground_vertiport_point_area
+52,P13,4.2.1,面积要求,elevated_vertical_takeoff_landing_point_area,gte,400,explicit_threshold,待补字段,,广州外地指引：高架起降点≥400㎡；场地规模参考,非深圳强制依据,reviewed_pass,elevated_vertiport_point_area
+53,P13,4.3.1,面积要求,ground_vertiport_total_area,gte,3000,explicit_threshold,待补字段,,广州外地指引：地面起降场≥3000㎡；场地规模参考,非深圳强制依据,reviewed_pass,ground_vertiport_total_area
+54,P13,4.3.1,面积要求,elevated_vertiport_area,gte,2000,explicit_threshold,待补字段,,广州外地指引：高架起降场≥2000㎡；场地规模参考,非深圳强制依据,reviewed_pass,elevated_vertiport_area
+55,P15,安全间距约束,安全间距,与学校、医院、居住区核心等敏感设施点的最小距离,gte,100,research_reference,待补字段,PR020,研究参考 100m，标 research_reference,非政策强制；仅用于敏感性分析/内控对照,reviewed_pass,school_hospital_residential_core_distance_m

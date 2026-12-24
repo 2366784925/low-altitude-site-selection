@@ -1,0 +1,10 @@
+rule_id,policy_id,clause_id,constraint_type,target_field,operator,threshold,unit,severity,logic,description
+R001,P001,P001-3.2,sensitive_distance,school_dist_m,gte,200,m,hard,min_distance,学校防护距离
+R002,P001,P001-3.2,sensitive_distance,hospital_dist_m,gte,200,m,hard,min_distance,医院防护距离
+R003,P002,P002-4.1,land_use,in_protected_area,eq,false,,hard,must_not,生态敏感区禁入
+R004,P002,P002-4.2,land_use,land_type,in,"工业用地;交通设施用地;商业服务业用地;物流仓储用地",,hard,allowed_types,兼容用地类型
+R005,P001,P001-3.3,noise_sensitive,residential_dist_m,gte,100,m,hard,min_distance,住宅噪声防护距离
+R006,P003,P003-2.1,service_coverage,service_radius_m,lte,3000,m,soft,max_radius,服务半径控制
+R007,P004,P004-2.2,road_access,road_dist_m,lte,500,m,soft,max_distance,路网接入距离
+R008,P005,P005-3.1,demand,demand_score,gte,60,score,soft,min_score,需求密度参考线
+R009,P005,P005-3.2,competition,competition_score,gte,50,score,soft,min_score,竞争环境参考线

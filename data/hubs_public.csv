@@ -1,0 +1,14 @@
+hub_id,name,district,address,hub_type,logistics_relevant,scenario,source_url
+H01,福田交通综合枢纽,福田区,深南大道8003号,综合枢纽,yes,跨城客货运,https://pnr.sz.gov.cn/attachment/1/1692/1692699/12469261.pdf
+H02,罗湖物流转运中心,罗湖区,红岗路1249号,货运枢纽,yes,低空物流运输,https://pnr.sz.gov.cn/attachment/1/1692/1692699/12469261.pdf
+H03,盐田低空融合飞行示范基地,盐田区,盐田街道盐三路,综合枢纽,yes,直升机与eVTOL多元场景,https://pnr.sz.gov.cn/attachment/1/1692/1692699/12469261.pdf
+H04,蛇口邮轮母港,南山区,海运路1号,客运枢纽,no,直升机与eVTOL多元场景,https://pnr.sz.gov.cn/attachment/1/1692/1692699/12469261.pdf
+H05,王京坑公交总站,南山区,西丽街道王京坑路83号,综合枢纽,yes,低空物流运输,https://pnr.sz.gov.cn/attachment/1/1692/1692699/12469261.pdf
+H06,宝安机场UAM新运行基地,宝安区,航城街道机场南路与宝安大道交叉口西南侧,综合枢纽,yes,运输机场与直升机高低空联程,https://pnr.sz.gov.cn/attachment/1/1692/1692699/12469261.pdf
+H07,大运中心停车场,龙岗区,龙城街道大运路青春路交叉口西侧,综合枢纽,yes,无人机+超充+停车多元一体,https://pnr.sz.gov.cn/attachment/1/1692/1692699/12469261.pdf
+H08,凉帽山车辆段,龙岗区,甘李二路65号,货运枢纽,yes,低空物流运输,https://pnr.sz.gov.cn/attachment/1/1692/1692699/12469261.pdf
+H09,樟坑径直升机基地,龙华区,观湖街道樟坑径机场,综合枢纽,yes,直升机与eVTOL多元场景,https://pnr.sz.gov.cn/attachment/1/1692/1692699/12469261.pdf
+H10,深国际坪山智慧物流港,坪山区,丹梓大道与金辉路交叉口东南侧,货运枢纽,yes,低空物流运输,https://pnr.sz.gov.cn/attachment/1/1692/1692699/12469261.pdf
+H11,光明科技馆,光明区,新湖街道光明科技馆东侧,综合枢纽,yes,无人机+无人车+超充多元一体,https://pnr.sz.gov.cn/attachment/1/1692/1692699/12469261.pdf
+H12,新大集散中心,大鹏新区,南澳新东路与新海大道交叉口周边,客运枢纽,no,低空+重要枢纽港站联程接驳,https://pnr.sz.gov.cn/attachment/1/1692/1692699/12469261.pdf
+H13,坝光邻里中心,大鹏新区,大鹏街道白沙湾路与元湾路交叉路口东北侧,客运枢纽,no,低空+文旅消费,https://pnr.sz.gov.cn/attachment/1/1692/1692699/12469261.pdf

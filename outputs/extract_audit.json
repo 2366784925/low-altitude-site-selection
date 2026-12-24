@@ -1,0 +1,513 @@
+{
+  "baseline_total": 21,
+  "extractable_total": 20,
+  "covered_total": 19,
+  "uncovered_total": 1,
+  "non_extractable_total": 1,
+  "coverage_rate": 0.95,
+  "link_status": {
+    "ok": 33,
+    "skipped": 0,
+    "parse_fail": 3,
+    "error": 0
+  },
+  "extracted_rules": 55,
+  "covered": [
+    {
+      "rule_id": "PR001",
+      "policy_id": "P01",
+      "constraint_type": "controlled_airspace",
+      "clause_id": "第十九条",
+      "covered": true
+    },
+    {
+      "rule_id": "PR002",
+      "policy_id": "P04",
+      "constraint_type": "sensitive_facility_assessment",
+      "clause_id": "第十四条",
+      "covered": true
+    },
+    {
+      "rule_id": "PR003",
+      "policy_id": "P05",
+      "constraint_type": "ecological_farmland",
+      "clause_id": "第二十六条",
+      "covered": true
+    },
+    {
+      "rule_id": "PR004",
+      "policy_id": "P05",
+      "constraint_type": "high_voltage_corridor",
+      "clause_id": "第二十六条",
+      "covered": true
+    },
+    {
+      "rule_id": "PR005",
+      "policy_id": "P05",
+      "constraint_type": "airspace_and_obstacle",
+      "clause_id": "第二十六条",
+      "covered": true
+    },
+    {
+      "rule_id": "PR006",
+      "policy_id": "P05",
+      "constraint_type": "service_radius",
+      "clause_id": "第十九条",
+      "covered": true
+    },
+    {
+      "rule_id": "PR007",
+      "policy_id": "P05",
+      "constraint_type": "service_radius",
+      "clause_id": "第二十七条",
+      "covered": true
+    },
+    {
+      "rule_id": "PR008",
+      "policy_id": "P05",
+      "constraint_type": "service_radius",
+      "clause_id": "第三十六条",
+      "covered": true
+    },
+    {
+      "rule_id": "PR009",
+      "policy_id": "P05",
+      "constraint_type": "safety_distance_and_noise",
+      "clause_id": "第四十条",
+      "covered": true
+    },
+    {
+      "rule_id": "PR010",
+      "policy_id": "P05",
+      "constraint_type": "noise_assessment",
+      "clause_id": "第四十三条",
+      "covered": true
+    },
+    {
+      "rule_id": "PR012",
+      "policy_id": "P10",
+      "constraint_type": "sensitive_area_avoidance",
+      "clause_id": "一",
+      "covered": true
+    },
+    {
+      "rule_id": "PR013",
+      "policy_id": "P11",
+      "constraint_type": "noise_sensitive_distance",
+      "clause_id": "4.0.3",
+      "covered": true
+    },
+    {
+      "rule_id": "PR014",
+      "policy_id": "P11",
+      "constraint_type": "hazardous_facility_distance",
+      "clause_id": "4.0.4",
+      "covered": true
+    },
+    {
+      "rule_id": "PR015",
+      "policy_id": "P11",
+      "constraint_type": "road_power_communication",
+      "clause_id": "4.0.6",
+      "covered": true
+    },
+    {
+      "rule_id": "PR016",
+      "policy_id": "P12",
+      "constraint_type": "ecological_water_bird",
+      "clause_id": "5.1.3.1",
+      "covered": true
+    },
+    {
+      "rule_id": "PR017",
+      "policy_id": "P12",
+      "constraint_type": "noise_assessment",
+      "clause_id": "5.1.3.2",
+      "covered": true
+    },
+    {
+      "rule_id": "PR018",
+      "policy_id": "P12",
+      "constraint_type": "urban_safety_distance",
+      "clause_id": "5.1.5",
+      "covered": true
+    },
+    {
+      "rule_id": "PR019",
+      "policy_id": "P12",
+      "constraint_type": "supporting_facilities",
+      "clause_id": "5.1.6",
+      "covered": true
+    },
+    {
+      "rule_id": "PR020",
+      "policy_id": "P15",
+      "constraint_type": "research_sensitive_distance",
+      "clause_id": "安全间距约束",
+      "covered": true
+    }
+  ],
+  "uncovered": [
+    {
+      "rule_id": "PR011",
+      "policy_id": "P06",
+      "constraint_type": "land_use_compatibility",
+      "clause_id": "第18项",
+      "covered": false
+    }
+  ],
+  "non_extractable": [
+    {
+      "rule_id": "PR021",
+      "policy_id": "PROJECT",
+      "constraint_type": "project_internal_safety_buffer",
+      "clause_id": "项目自定义"
+    }
+  ],
+  "review": {
+    "total": 55,
+    "adopted": 3,
+    "to_fill": 37,
+    "rejected": 15
+  },
+  "draft_summary": {
+    "adopted": 3,
+    "reviewed_pass": 33,
+    "reviewed_adjust": 4,
+    "drafted": 0,
+    "todo": 0
+  },
+  "review_rows": [
+    {
+      "id": "01",
+      "verdict": "待补字段",
+      "baseline": "PR001",
+      "fix": "补字段 controlled_airspace_overlap；operator=eq、threshold=false；定级 hard_candidate"
+    },
+    {
+      "id": "02",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "运行分级分类管理，属运行审批分类，非点位选址约束"
+    },
+    {
+      "id": "03",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "应用示范场景导向，不提供选址阈值"
+    },
+    {
+      "id": "04",
+      "verdict": "待补字段",
+      "baseline": "PR002",
+      "fix": "转为敏感设施综合评估触发项，非 200 米禁入"
+    },
+    {
+      "id": "05",
+      "verdict": "待补字段",
+      "baseline": "PR002",
+      "fix": "学校/医院/枢纽为鼓励复合建设场景，需安全环境评估"
+    },
+    {
+      "id": "06",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "数字空域图数据内容要求，属数据字段建设依据，非点位约束"
+    },
+    {
+      "id": "07",
+      "verdict": "待补字段",
+      "baseline": "",
+      "fix": "作为约束与软因子分类的总原则，不直接生成阈值"
+    },
+    {
+      "id": "08",
+      "verdict": "采纳",
+      "baseline": "PR006",
+      "fix": "补字段 consumer_delivery_service_radius_m；operator=lte 3000"
+    },
+    {
+      "id": "09",
+      "verdict": "待补字段",
+      "baseline": "PR007",
+      "fix": "字段理解偏差：基准为 medical_delivery_service_radius_m（覆盖优先级，非到医院距离）"
+    },
+    {
+      "id": "10",
+      "verdict": "待补字段",
+      "baseline": "PR008",
+      "fix": "operator 应为 lte 2000；场景 government"
+    },
+    {
+      "id": "11",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "人口密集区加密布设为布局引导，非约束"
+    },
+    {
+      "id": "12",
+      "verdict": "待补字段",
+      "baseline": "PR003",
+      "fix": "补字段 in_ecological_redline_or_prime_farmland"
+    },
+    {
+      "id": "13",
+      "verdict": "待补字段",
+      "baseline": "PR003",
+      "fix": "水源/动植物保护区选址需专题论证，作复核项"
+    },
+    {
+      "id": "14",
+      "verdict": "待补字段",
+      "baseline": "PR004",
+      "fix": "补字段 near_high_voltage_corridor"
+    },
+    {
+      "id": "15",
+      "verdict": "待补字段",
+      "baseline": "PR005",
+      "fix": "补字段 flight_restriction_or_airport_clearance_conflict"
+    },
+    {
+      "id": "16",
+      "verdict": "待补字段",
+      "baseline": "PR005",
+      "fix": "净空与飞行可行性安全论证"
+    },
+    {
+      "id": "17",
+      "verdict": "待补字段",
+      "baseline": "PR005",
+      "fix": "高层建筑、山体进近起降障碍物避让"
+    },
+    {
+      "id": "18",
+      "verdict": "待补字段",
+      "baseline": "PR009",
+      "fix": "安全间距评估项；公开规划未给统一数值"
+    },
+    {
+      "id": "19",
+      "verdict": "待补字段",
+      "baseline": "PR010",
+      "fix": "噪声限值评估；不能用距离替代噪声模拟/实测"
+    },
+    {
+      "id": "20",
+      "verdict": "待补字段",
+      "baseline": "PR010",
+      "fix": "环境影响评价程序项"
+    },
+    {
+      "id": "21",
+      "verdict": "待补字段",
+      "baseline": "PR010",
+      "fix": "噪声专项研究与降噪方案"
+    },
+    {
+      "id": "22",
+      "verdict": "待补字段",
+      "baseline": "",
+      "fix": "补城镇开发边界字段；新增用地须在开发边界内并避让红线农田"
+    },
+    {
+      "id": "23",
+      "verdict": "待补字段",
+      "baseline": "PR003",
+      "fix": "保护区域避让"
+    },
+    {
+      "id": "24",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "阈值误用：150 为 150 米以下飞行高度层，非噪声距离阈值"
+    },
+    {
+      "id": "25",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "鼓励复合建设场景罗列，非约束"
+    },
+    {
+      "id": "26",
+      "verdict": "待补字段",
+      "baseline": "PR011",
+      "fix": "未提炼用地兼容白名单；补 land_type 兼容类别"
+    },
+    {
+      "id": "27",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "场址报批、竣工验收、备案流程，非点位选址约束"
+    },
+    {
+      "id": "28",
+      "verdict": "待补字段",
+      "baseline": "PR005",
+      "fix": "机场净空保护区/障碍物限制面，接真实净空图层"
+    },
+    {
+      "id": "29",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "布局规划引导，不提供统一城市选址距离"
+    },
+    {
+      "id": "30",
+      "verdict": "待补字段",
+      "baseline": "PR012",
+      "fix": "补字段 population_dense_or_core_facility_conflict"
+    },
+    {
+      "id": "31",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "规划衔接与空间预留引导，非约束"
+    },
+    {
+      "id": "32",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "配套用地用电保障为复合建设引导，可作软因子参考，非硬约束"
+    },
+    {
+      "id": "33",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "应急救援/起降点网络布局引导，非约束"
+    },
+    {
+      "id": "34",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "规划符合性原则，非点位约束"
+    },
+    {
+      "id": "35",
+      "verdict": "待补字段",
+      "baseline": "PR013",
+      "fix": "噪声敏感区影响评估；非统一 200 米禁入"
+    },
+    {
+      "id": "36",
+      "verdict": "待补字段",
+      "baseline": "PR014",
+      "fix": "高危设施安全距离评估；征求意见稿无统一数值"
+    },
+    {
+      "id": "37",
+      "verdict": "待补字段",
+      "baseline": "PR005",
+      "fix": "场址净空条件"
+    },
+    {
+      "id": "38",
+      "verdict": "待补字段",
+      "baseline": "PR005",
+      "fix": "场地开阔度与障碍物评估"
+    },
+    {
+      "id": "39",
+      "verdict": "待补字段",
+      "baseline": "PR015",
+      "fix": "道路供电通信配套，转软因子；距离阈值项目设定"
+    },
+    {
+      "id": "40",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "1.5m 为场地内部安全区 FATO 外延设计尺寸，非城市选址距离"
+    },
+    {
+      "id": "41",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "安全围栏为场地建设设施要求，非选址约束"
+    },
+    {
+      "id": "42",
+      "verdict": "待补字段",
+      "baseline": "PR016",
+      "fix": "生态/水源/矿藏/鸟类栖息地避让"
+    },
+    {
+      "id": "43",
+      "verdict": "待补字段",
+      "baseline": "PR016",
+      "fix": "涉敏感区需主管部门书面意见，作复核程序项"
+    },
+    {
+      "id": "44",
+      "verdict": "待补字段",
+      "baseline": "PR017",
+      "fix": "噪声敏感区评估，限值符合 GB 55016"
+    },
+    {
+      "id": "45",
+      "verdict": "待补字段",
+      "baseline": "PR018",
+      "fix": "敏感/高危设施安全距离评估"
+    },
+    {
+      "id": "46",
+      "verdict": "采纳",
+      "baseline": "PR018",
+      "fix": "非城市密集区 gte 500m"
+    },
+    {
+      "id": "47",
+      "verdict": "采纳",
+      "baseline": "PR018",
+      "fix": "城市密集区 gte 300m"
+    },
+    {
+      "id": "48",
+      "verdict": "待补字段",
+      "baseline": "PR018",
+      "fix": "合规评估与征询部门意见，作复核程序项"
+    },
+    {
+      "id": "49",
+      "verdict": "待补字段",
+      "baseline": "PR019",
+      "fix": "道路/市政/消防医疗配套，转软因子"
+    },
+    {
+      "id": "50",
+      "verdict": "驳回",
+      "baseline": "",
+      "fix": "与第 49 条重复抽取，合并"
+    },
+    {
+      "id": "51",
+      "verdict": "待补字段",
+      "baseline": "",
+      "fix": "广州外地指引：地面起降点≥900㎡；场地规模参考"
+    },
+    {
+      "id": "52",
+      "verdict": "待补字段",
+      "baseline": "",
+      "fix": "广州外地指引：高架起降点≥400㎡；场地规模参考"
+    },
+    {
+      "id": "53",
+      "verdict": "待补字段",
+      "baseline": "",
+      "fix": "广州外地指引：地面起降场≥3000㎡；场地规模参考"
+    },
+    {
+      "id": "54",
+      "verdict": "待补字段",
+      "baseline": "",
+      "fix": "广州外地指引：高架起降场≥2000㎡；场地规模参考"
+    },
+    {
+      "id": "55",
+      "verdict": "待补字段",
+      "baseline": "PR020",
+      "fix": "研究参考 100m，标 research_reference"
+    }
+  ],
+  "boundary": "约束类型为关键词粗对齐，非字段级严格一致率；基准样本 21 条，覆盖率为人工抽查口径，未做大样本实测（大样本实测本轮不做）。55 条候选逐条复核：采纳成型 3 条；复核通过 33 条、字段对齐调整 4 条；驳回 15 条。外部参考、研究参数与非本次场景条目不进入硬约束引擎；调整条目字段已对齐基准。parse_fail 多为责任主体、用地分类目录、发展导向等不构成选址约束的条款，未纳入候选规则。"
+}

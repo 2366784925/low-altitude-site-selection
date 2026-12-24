@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深圳物流配送无人机场站适宜性分布</title>
+<link rel="stylesheet" href="assets/leaflet.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; font-family: "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif; }
+  #map { position: absolute; inset: 0; }
+  .header {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    z-index: 1000; background: rgba(255,255,255,.96); border-radius: 10px;
+    padding: 10px 16px; box-shadow: 0 2px 10px rgba(0,0,0,.15); max-width: 92%;
+  }
+  .header h1 { font-size: 15px; color: #1a1a1a; }
+  .header p { font-size: 11px; color: #666; margin-top: 3px; }
+  .legend {
+    position: absolute; bottom: 24px; left: 12px; z-index: 1000;
+    background: rgba(255,255,255,.96); border-radius: 10px; padding: 10px 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.15); font-size: 12px;
+  }
+  .legend .row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .note {
+    position: absolute; bottom: 12px; right: 12px; z-index: 1000; max-width: 320px;
+    background: rgba(255,255,255,.9); border-radius: 8px; padding: 8px 10px;
+    font-size: 10px; color: #666; line-height: 1.6;
+  }
+  .popup { font-size: 12px; }
+  .popup h3 { font-size: 13px; margin-bottom: 6px; }
+  .popup .meta { color: #555; margin: 3px 0; }
+  .popup .score { font-weight: 700; }
+  .popup table { border-collapse: collapse; margin-top: 6px; width: 100%; }
+  .popup td { padding: 2px 6px; border-bottom: 1px solid #eee; }
+  .src-tag { display: inline-block; font-size: 10px; color: #fff; border-radius: 4px; padding: 1px 6px; background: #555; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="header">
+  <h1>深圳物流配送无人机场站适宜性分布图（原型）</h1>
+  <p>软因子为周边 1 公里 POI 代理指标经验分段；POI 地块为推断候选、非已建场站，待真实数据替换校准</p>
+</div>
+<div class="legend" id="legend"></div>
+<div class="note">口径说明：公开规划枢纽按附属建筑物地址校对坐标，属场所级点位；末端配送机巢精确落点未公开。图中分级由代理指标加权得出，不代表最终选址结论。</div>
+
+<script src="assets/leaflet.js"></script>
+<script src="assets/leaflet-heat.js"></script>
+<script>
+const POINTS = [{"id": "H01", "name": "福田交通综合枢纽", "district": "福田区", "address": "深南大道8003号", "lng": 114.01323, "lat": 22.532729, "grade": "B", "score": 75.15, "status": "approved", "demand": 82, "access": 93, "land": 78, "comp": 38, "source": "public_hub", "land_type": "交通设施用地", "heat": 62}, {"id": "H02", "name": "罗湖物流转运中心", "district": "罗湖区", "address": "红岗路1249号", "lng": 114.105144, "lat": 22.586391, "grade": "B", "score": 76.6, "status": "approved", "demand": 94, "access": 90, "land": 78, "comp": 28, "source": "public_hub", "land_type": "物流仓储用地", "heat": 60}, {"id": "H03", "name": "盐田低空融合飞行示范基地", "district": "盐田区", "address": "盐田街道盐三路", "lng": 114.285303, "lat": 22.622529, "grade": "B", "score": 70.0, "status": "approved", "demand": 62, "access": 70, "land": 78, "comp": 76, "source": "public_hub", "land_type": "交通设施用地", "heat": 62}, {"id": "H05", "name": "王京坑公交总站", "district": "南山区", "address": "西丽街道王京坑路83号", "lng": 113.971734, "lat": 22.628057, "grade": "B", "score": 70.15, "status": "approved", "demand": 82, "access": 73, "land": 78, "comp": 38, "source": "public_hub", "land_type": "交通设施用地", "heat": 62}, {"id": "H06", "name": "宝安机场UAM新运行基地", "district": "宝安区", "address": "航城街道机场南路与宝安大道交叉口西南侧", "lng": 113.895608, "lat": 22.555465, "grade": "B", "score": 75.15, "status": "approved", "demand": 82, "access": 93, "land": 78, "comp": 38, "source": "public_hub", "land_type": "交通设施用地", "heat": 62}, {"id": "H07", "name": "大运中心停车场", "district": "龙岗区", "address": "龙城街道大运路青春路交叉口西侧", "lng": 114.214154, "lat": 22.710657, "grade": "A", "score": 82.75, "status": "approved", "demand": 82, "access": 93, "land": 78, "comp": 76, "source": "public_hub", "land_type": "交通设施用地", "heat": 62}, {"id": "H08", "name": "凉帽山车辆段", "district": "龙岗区", "address": "甘李二路65号", "lng": 114.116798, "lat": 22.648822, "grade": "B", "score": 77.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 28, "source": "public_hub", "land_type": "物流仓储用地", "heat": 60}, {"id": "H09", "name": "樟坑径直升机基地", "district": "龙华区", "address": "观湖街道樟坑径机场", "lng": 114.076408, "lat": 22.684422, "grade": "B", "score": 73.15, "status": "approved", "demand": 82, "access": 93, "land": 78, "comp": 28, "source": "public_hub", "land_type": "交通设施用地", "heat": 62}, {"id": "H10", "name": "深国际坪山智慧物流港", "district": "坪山区", "address": "丹梓大道与金辉路交叉口东南侧", "lng": 114.399401, "lat": 22.744825, "grade": "B", "score": 79.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 38, "source": "public_hub", "land_type": "物流仓储用地", "heat": 60}, {"id": "H11", "name": "光明科技馆", "district": "光明区", "address": "新湖街道光明科技馆东侧", "lng": 113.949083, "lat": 22.772778, "grade": "B", "score": 70.25, "status": "approved", "demand": 75, "access": 80, "land": 72, "comp": 48, "source": "public_hub", "land_type": "公共管理与服务设施用地", "heat": 66}, {"id": "P01", "name": "深圳市百易物流有限公司", "district": "宝安区", "address": "沙井街道海洋新城新钢物流园三期K栋一层23-32号门", "lng": 113.761317, "lat": 22.709541, "grade": "C", "score": 62.9, "status": "approved", "demand": 72, "access": 58, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P02", "name": "星源物流", "district": "宝安区", "address": "沙井街道和一社区海阳新城新钢物流园C栋C02", "lng": 113.761467, "lat": 22.707585, "grade": "B", "score": 67.1, "status": "approved", "demand": 84, "access": 58, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P03", "name": "新钢物流园C区", "district": "宝安区", "address": "沙井街道新钢物流园C区", "lng": 113.761475, "lat": 22.707575, "grade": "B", "score": 67.1, "status": "approved", "demand": 84, "access": 58, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P04", "name": "深圳市立邦国际物流有限公司", "district": "宝安区", "address": "沙井街道新钢物流园L栋", "lng": 113.762025, "lat": 22.710275, "grade": "B", "score": 67.1, "status": "approved", "demand": 84, "access": 58, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P05", "name": "海洋新城新钢物流园D栋", "district": "宝安区", "address": "沙井街道新钢物流园D栋", "lng": 113.761525, "lat": 22.707125, "grade": "C", "score": 62.6, "status": "approved", "demand": 84, "access": 40, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P06", "name": "扬程国际物流(福永仓)", "district": "宝安区", "address": "沙井街道海洋新城新钢物流园G栋1楼", "lng": 113.762486, "lat": 22.708571, "grade": "B", "score": 71.9, "status": "approved", "demand": 84, "access": 58, "land": 78, "comp": 62, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P07", "name": "新钢物流园", "district": "宝安区", "address": "沙井街道新钢物流园", "lng": 113.762385, "lat": 22.707659, "grade": "B", "score": 67.1, "status": "approved", "demand": 84, "access": 58, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P08", "name": "新钢物流园B栋", "district": "宝安区", "address": "沙井街道新钢物流园B栋", "lng": 113.762725, "lat": 22.707775, "grade": "B", "score": 67.1, "status": "approved", "demand": 84, "access": 58, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P09", "name": "深圳市宝安区新钢物流园A2栋", "district": "宝安区", "address": "沙井街道新钢物流园A2栋", "lng": 113.763275, "lat": 22.707175, "grade": "C", "score": 64.9, "status": "approved", "demand": 72, "access": 58, "land": 78, "comp": 48, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P10", "name": "科聚通物流园", "district": "宝安区", "address": "凤塘大道", "lng": 113.788991, "lat": 22.700715, "grade": "B", "score": 77.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P11", "name": "盛和兴物流园B区", "district": "宝安区", "address": "景芳路与天福路(南)交叉口西北180米", "lng": 113.798675, "lat": 22.697775, "grade": "B", "score": 73.15, "status": "approved", "demand": 82, "access": 93, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P12", "name": "百运网物流园", "district": "宝安区", "address": "永和路270号", "lng": 113.796497, "lat": 22.676273, "grade": "B", "score": 73.15, "status": "approved", "demand": 82, "access": 93, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P13", "name": "运昌物流园", "district": "宝安区", "address": "桥塘路与福山路交叉口南100米", "lng": 113.807236, "lat": 22.693955, "grade": "B", "score": 79.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P14", "name": "龙兴物流(沙井店)", "district": "宝安区", "address": "厚德群物流园9栋105号(后亭地铁站A口步行470米)", "lng": 113.824961, "lat": 22.752083, "grade": "B", "score": 73.15, "status": "approved", "demand": 82, "access": 93, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P15", "name": "融辉物流", "district": "宝安区", "address": "沙井街道厚德群物流园7栋120号", "lng": 113.825246, "lat": 22.752862, "grade": "B", "score": 79.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P16", "name": "中国外运深圳平湖物流中心", "district": "龙岗区", "address": "南湾街道丹运路1号", "lng": 114.146369, "lat": 22.641134, "grade": "B", "score": 73.65, "status": "approved", "demand": 87, "access": 80, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P17", "name": "金鹏物流园(丹平快速路)", "district": "龙岗区", "address": "南湾街道丹平社区沙平北路536号", "lng": 114.15747, "lat": 22.634277, "grade": "B", "score": 70.65, "status": "approved", "demand": 82, "access": 83, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P18", "name": "金鹏物流园B区", "district": "龙岗区", "address": "沙平北路538号", "lng": 114.158398, "lat": 22.635748, "grade": "C", "score": 64.1, "status": "approved", "demand": 94, "access": 40, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P19", "name": "宝运达物流中心", "district": "宝安区", "address": "西乡街道115区(宝安客运站地铁站B口步行390米)", "lng": 113.885, "lat": 22.592344, "grade": "B", "score": 77.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P20", "name": "现代国际物流园", "district": "宝安区", "address": "福永街道怀德社区路干头一巷12号", "lng": 113.830272, "lat": 22.659281, "grade": "B", "score": 76.6, "status": "approved", "demand": 94, "access": 90, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P21", "name": "金山物流园", "district": "龙岗区", "address": "红棉路6789号", "lng": 114.164457, "lat": 22.63872, "grade": "B", "score": 70.2, "status": "approved", "demand": 90, "access": 70, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P22", "name": "光明海吉星农产品物流园", "district": "光明区", "address": "公明南环大道1688号", "lng": 113.870301, "lat": 22.766252, "grade": "B", "score": 78.6, "status": "approved", "demand": 94, "access": 90, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P23", "name": "国际电商物流中心", "district": "龙岗区", "address": "富安大道与平安大道交叉口南150米", "lng": 114.13449, "lat": 22.68005, "grade": "B", "score": 79.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P24", "name": "华南城铁东物流区(国际电商物流中心店)", "district": "龙岗区", "address": "国际电商物流中心", "lng": 114.135847, "lat": 22.67943, "grade": "B", "score": 79.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P25", "name": "美泰物流园(下李朗)", "district": "龙岗区", "address": "南湾街道下李朗社区(水官高速布澜出口)", "lng": 114.134608, "lat": 22.647, "grade": "B", "score": 76.6, "status": "approved", "demand": 94, "access": 90, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P26", "name": "石岩物流园", "district": "宝安区", "address": "塘头大道207号附近", "lng": 113.919738, "lat": 22.67066, "grade": "B", "score": 77.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P27", "name": "闽鹏程物流园", "district": "龙岗区", "address": "南湾街道丹平社区沙平北路440号", "lng": 114.158243, "lat": 22.625303, "grade": "B", "score": 77.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P28", "name": "华展汽车物流园", "district": "宝安区", "address": "辅四路与S3广深沿江高速入口交叉口西南300米", "lng": 113.856298, "lat": 22.553981, "grade": "B", "score": 77.4, "status": "approved", "demand": 92, "access": 80, "land": 78, "comp": 48, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P29", "name": "深圳市康柏国际货运代理有限公司(大铲湾康柏仓库)", "district": "宝安区", "address": "大铲湾港区金湾大道华展物流园", "lng": 113.855211, "lat": 22.553289, "grade": "B", "score": 74.25, "status": "approved", "demand": 83, "access": 80, "land": 78, "comp": 48, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P30", "name": "海诚明威货运有限公司", "district": "宝安区", "address": "华展汽车物流园", "lng": 113.856509, "lat": 22.554, "grade": "B", "score": 77.4, "status": "approved", "demand": 92, "access": 80, "land": 78, "comp": 48, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P31", "name": "顺丰速运(深圳黄田转运中心)", "district": "宝安区", "address": "福永街道怀德南路46号(白班柴小海,汤国峰,晚班傅贵,马光富)", "lng": 113.823827, "lat": 22.661532, "grade": "B", "score": 79.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P32", "name": "沃尔玛深圳配送中心", "district": "坪山区", "address": "坑梓街道丹梓东路南金辉路西1号", "lng": 114.40264, "lat": 22.741131, "grade": "A", "score": 82.0, "status": "approved", "demand": 82, "access": 90, "land": 78, "comp": 76, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P33", "name": "清湖冷链生鲜配送中心", "district": "龙华区", "address": "龙华街道清湖社区清祥路23号(德信昌科技园)", "lng": 114.058711, "lat": 22.665683, "grade": "B", "score": 78.6, "status": "approved", "demand": 94, "access": 90, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P34", "name": "跨越速运深圳福海分拨", "district": "宝安区", "address": "福海街道沙福路4号", "lng": 113.812654, "lat": 22.708634, "grade": "B", "score": 72.95, "status": "approved", "demand": 70, "access": 93, "land": 78, "comp": 48, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P35", "name": "华强工业物流园", "district": "龙岗区", "address": "清风大道43号", "lng": 114.282722, "lat": 22.684052, "grade": "B", "score": 79.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 38, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P36", "name": "华润万家(配送中心)", "district": "龙岗区", "address": "平湖物流基地华润万家配送中心内(华南城对面)", "lng": 114.123632, "lat": 22.682263, "grade": "B", "score": 77.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P37", "name": "涵文国际前置仓(深圳机场南代仓)", "district": "宝安区", "address": "宝安国际机场空港一道南货运区货代一号库1层北侧13-14号库", "lng": 113.826475, "lat": 22.612975, "grade": "B", "score": 71.75, "status": "approved", "demand": 75, "access": 70, "land": 78, "comp": 62, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P38", "name": "农易升果蔬配送中心", "district": "罗湖区", "address": "洪湖西路199号", "lng": 114.118278, "lat": 22.572209, "grade": "B", "score": 76.6, "status": "approved", "demand": 94, "access": 90, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P39", "name": "金运达普三仓", "district": "盐田区", "address": "梧桐山大道与永安北二街交叉口东南180米", "lng": 114.240967, "lat": 22.593176, "grade": "B", "score": 74.1, "status": "approved", "demand": 94, "access": 80, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}, {"id": "P40", "name": "龙耀国际前置仓", "district": "宝安区", "address": "沙井街道黄埔路68号", "lng": 113.837816, "lat": 22.712098, "grade": "B", "score": 77.35, "status": "approved", "demand": 94, "access": 93, "land": 78, "comp": 28, "source": "poi_candidate", "land_type": "物流仓储用地", "heat": 60}];
+const COLOR = { A: "#2e7d32", B: "#1976d2", C: "#ef6c00", D: "#9e9e9e", "-": "#9e9e9e" };
+const SRC_LABEL = { public_hub: "公开规划枢纽", poi_candidate: "推断候选地块（非已建场站）", sample: "示例演示点" };
+
+const map = L.map("map").setView([22.62, 114.13], 11);
+L.tileLayer("https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}", {
+  subdomains: "1234", maxZoom: 18, opacity: 0.5, attribution: "© 高德地图"
+}).addTo(map);
+
+const heatPoints = POINTS.map(p => [p.lat, p.lng, (Number(p.heat) || 60) / 100]);
+L.heatLayer(heatPoints, {
+  radius: 42, blur: 28, maxZoom: 15, opacity: 0.7,
+  gradient: { 0.2: "#9ec9ff", 0.5: "#ffd27a", 0.8: "#ff8a65" }
+}).addTo(map);
+
+const markers = [];
+POINTS.forEach(p => {
+  const color = COLOR[p.grade] || COLOR["-"];
+  const marker = L.circleMarker([p.lat, p.lng], {
+    radius: p.grade === "A" ? 10 : 8,
+    fillColor: color, color: "#fff", weight: 1.5, fillOpacity: 0.9
+  }).addTo(map);
+  const scoreText = p.score == null ? "—" : p.score;
+  marker.bindPopup(`
+    <div class="popup">
+      <h3>${p.id} ${p.name}</h3>
+      <div class="meta">${p.district}｜${p.address || "—"}</div>
+      <div class="meta">来源：<span class="src-tag">${SRC_LABEL[p.source] || p.source}</span></div>
+      <div class="meta score">分级 ${p.grade}｜综合评分 ${scoreText}</div>
+      <table>
+        <tr><td>配送需求</td><td>${p.demand}</td><td>道路可达</td><td>${p.access}</td></tr>
+        <tr><td>用地兼容</td><td>${p.land}</td><td>重复布设</td><td>${p.comp}</td></tr>
+        <tr><td>活动热度</td><td>${p.heat ?? "—"}</td><td>用地类型</td><td>${p.land_type || "—"}</td></tr>
+      </table>
+    </div>`);
+  markers.push({ marker, p });
+});
+
+const legend = document.getElementById("legend");
+["A", "B", "C"].forEach(g => {
+  const row = document.createElement("div");
+  row.className = "row";
+  const count = POINTS.filter(x => x.grade === g).length;
+  row.innerHTML = `<span class="dot" style="background:${COLOR[g]}"></span> 分级 ${g}（${count}）`;
+  legend.appendChild(row);
+});
+
+const bounds = L.latLngBounds(markers.map(m => [m.p.lat, m.p.lng]));
+map.fitBounds(bounds.pad(0.1));
+</script>
+</body>
+</html>
